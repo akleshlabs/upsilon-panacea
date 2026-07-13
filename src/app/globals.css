@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: hsl(222 47% 5%);
+  --color-foreground: hsl(210 40% 98%);
+
+  --color-primary: hsl(199 89% 48%);
+  --color-primary-foreground: hsl(222 47% 5%);
+
+  --color-accent: hsl(262 83% 58%);
+  --color-accent-foreground: hsl(210 40% 98%);
+
+  --color-border: hsl(210 40% 98% / 0.1);
+
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  * {
+    @apply border-border;
+  }
+  
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-sans);
+    overflow-x: hidden; 
+  }
+
+  .perspective-container {
+    perspective: 1200px;
+    perspective-origin: center;
+  }
+
+  .preserve-3d {
+    transform-style: preserve-3d;
+  }
+}
+
+@layer utilities {
+  .glass {
+    background: hsl(222 47% 11% / 0.6);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--color-border);
+  }
+
+  .text-gradient {
+    background: linear-gradient(to right, var(--color-primary), var(--color-accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
+
+/* ─── Lenis Smooth Scroll Overrides ─── */
+/* These classes are automatically added by Lenis to the <html> and <body> tags */
+html.lenis, 
+html.lenis body {
+  height: auto; /* Allows Lenis to calculate virtual scroll height */
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important; /* Disables native CSS smooth scroll to let Lenis handle it */
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain; /* Prevents scroll chaining on nested scrollable elements */
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden; /* Used when we want to temporarily disable scrolling (e.g., during a modal) */
+}
