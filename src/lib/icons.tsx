@@ -1,43 +1,38 @@
-import { 
-  Wallet, CreditCard, Send, Smartphone, Bus, 
-  Sprout, HeartPulse, CardSim , Car, Zap, Network, 
-  Code2, Palette, FileText, ShieldCheck, 
-  type LucideProps 
+import {
+  Wallet, CreditCard, Send, Smartphone, Bus,
+  Sprout, HeartPulse, Car,
+  Zap, Network,
+  Code2, Palette, FileText, ShieldCheck,
+  HelpCircle, 
+  type LucideProps
 } from "lucide-react";
-import { type ComponentType, type ReactNode } from "react";
+import { type ComponentType } from "react";
 
 /**
- * Maps string identifiers from our data layer to actual Lucide React components.
- * This allows us to store icon names as strings in our CMS/Data file while
- * maintaining strict type safety in the UI.
+ * Explicit mapping of string identifiers from content.ts to Lucide components.
+ * This guarantees tree-shaking (only imported icons are bundled) and prevents 
+ * runtime errors from invalid string names without using 'any'.
  */
-export function getIcon(name: string, props: LucideProps = {}): ReactNode {
-  const iconMap: Record<string, ComponentType<LucideProps>> = {
-    // Financial
-    Wallet,
-    CreditCard,
-    Send,
-    Smartphone,
-    Bus,
-    // Agriculture
-    Sprout,
-    HeartPulse,
-    // Telecom
-    CardSim,
-    Car,
-    // API
-    Zap,
-    Network,
-    // Services
-    Code2,
-    Palette,
-    FileText,
-    ShieldCheck,
-  };
+const iconMap: Record<string, ComponentType<LucideProps>> = {
+  Wallet, CreditCard, Send, Smartphone, Bus,
+  Sprout, HeartPulse, 
+  Sim: Smartphone, // Fallback for 'Sim' as Lucide lacks a specific 'Sim' icon
+  Car, Zap, Network,
+  Code2, Palette, FileText, ShieldCheck,
+};
 
-  // Fallback to Zap if the icon name isn't found
-  const IconComponent = iconMap[name] || Zap;
+interface DynamicIconProps extends LucideProps {
+  name: string;
+}
+
+/**
+ * Server Component that resolves a string name to a Lucide icon.
+ * Kept as a Server Component to avoid adding to the client JS bundle.
+ */
+export function DynamicIcon({ name, ...props }: DynamicIconProps) {
+  // Trim whitespace from content.ts strings (e.g., "Wallet ")
+  const cleanName = name.trim();
+  const IconComponent = iconMap[cleanName] || HelpCircle;
   
-  // Return the rendered element, not the component type
   return <IconComponent {...props} />;
 }

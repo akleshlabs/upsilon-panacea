@@ -1,13 +1,28 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Inter, JetBrains_Mono, Poppins } from "next/font/google";
 import "./globals.css";
-import { SmoothScrollProvider } from "@/components/motion/SmoothScrollProvider";
-import { PageTransition } from "@/components/motion/PageTransition";
 import { Preloader } from "@/components/motion/Preloader";
+import { LenisProvider } from "@/components/providers/LenisProvider";
+import { CursorWrapper } from "@/components/providers/CursorWrapper";
 
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-sans",
+  display: "swap",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-mono",
+  display: "swap",
+});
+
+export const poppins = Poppins({
+  subsets: ["latin"],
+  variable: "--font-poppins",
+  display: "swap",
+  // Poppins requires explicit weights
+  weight: ["300", "400", "500", "600", "700"], 
 });
 
 // Base URL for OpenGraph images (replace with your actual deployed domain)
@@ -85,23 +100,18 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark" suppressHydrationWarning>
-      <body
-        className={`${inter.variable} font-sans min-h-screen bg-background text-foreground`}
-        suppressHydrationWarning
-      >
-        {/* 
-          We wrap the main content in a relative container. 
-          This acts as the global coordinate system for our 3D parallax effects.
-        */}
-        
-        {/* ✅ Add Preloader */}
+    <html
+      lang="en"
+      className={`${poppins.variable}`}
+      suppressHydrationWarning
+      data-scroll-behavior="smooth"
+    >
+      <body className="min-h-dvh"> 
         <Preloader />
-        <SmoothScrollProvider>
-          <main className="relative z-10">
-            <PageTransition>{children}</PageTransition>
-          </main>
-        </SmoothScrollProvider>
+        <LenisProvider>
+          <CursorWrapper />
+          {children}
+        </LenisProvider>
       </body>
     </html>
   );

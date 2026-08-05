@@ -15,11 +15,9 @@ export function Hero() {
       {/* The Spatial Glass Background */}
       <GlassArchitectureBackground />
 
-      
       {/* Center: Asymmetrical Editorial Grid */}
       <div className="relative mt-12 z-10 flex-1 flex items-center">
         <div className="w-full grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-end">
-          
           {/* LEFT SIDE: The Loud, Kinetic Typography */}
           <div className="md:col-span-8">
             {/* The Shuffle Effect */}
@@ -38,14 +36,15 @@ export function Hero() {
             </motion.div>
 
             {/* The Magnetic Heading */}
-            <MagneticText 
-              intensity={0.25} 
-              className="cursor-default"
-            >
+            <MagneticText intensity={0.25} className="cursor-default">
               <motion.h1
                 initial={{ opacity: 0, y: 60, filter: "blur(10px)" }}
                 animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-                transition={{ duration: 1.2, delay: 1.1, ease: [0.22, 1, 0.36, 1] }}
+                transition={{
+                  duration: 1.2,
+                  delay: 1.1,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
                 className="text-[10vw] md:text-[7vw] leading-[0.9] font-light tracking-tight text-foreground uppercase"
               >
                 {siteConfig.heroHeading}
@@ -61,25 +60,14 @@ export function Hero() {
               transition={{ duration: 1, delay: 1.4, ease: [0.22, 1, 0.36, 1] }}
               className="md:border-l md:border-white/10 md:pl-8"
             >
-              <p className="text-base md:text-lg text-foreground/60 leading-relaxed font-light">
+              <p className="text-base md:text-lg text-foreground/60 leading-relaxed font-light mb-8">
                 {siteConfig.heroDescription}
               </p>
-              
-              {/* Subtle scroll indicator */}
-              <div className="mt-8 flex items-center gap-3 text-foreground/40">
-                <motion.div 
-                  className="w-px h-8 bg-foreground/40 origin-top"
-                  animate={{ scaleY: [0, 1, 0] }}
-                  transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-                />
-                <span className="text-[10px] font-mono tracking-widest uppercase">Scroll</span>
-              </div>
             </motion.div>
           </div>
-
         </div>
       </div>
-      
+
       {/* Bottom fade to seamlessly blend into the next section */}
       <div className="absolute bottom-0 left-0 right-0 h-32 bg-linear-to-b from-transparent to-background z-20 pointer-events-none" />
     </section>

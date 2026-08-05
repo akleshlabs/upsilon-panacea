@@ -1,36 +1,105 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Upsilon Panacea
 
-## Getting Started
+## Table of Contents
+- [Project Overview](#project-overview)
+- [Key Features](#key-features)
+- [Technology Stack](#technology-stack)
+- [Installation & Setup](#installation--setup)
+- [Usage Examples](#usage-examples)
+- [Project Structure](#project-structure)
+- [Configuration](#configuration)
+- [Testing](#testing)
+- [Contributing Guidelines](#contributing-guidelines)
+- [License](#license)
+- [Contact / Support](#contact--support)
 
-First, run the development server:
+## Project Overview
+Upsilon Panacea is a marketing‑style website built with **Next.js**, **React**, **TypeScript**, and **Tailwind CSS**. It showcases services, sectors, and financial solutions using rich animations (GSAP, Motion, Lenis) and a reusable component library.
 
+## Key Features
+- Server‑side rendered React pages with Next.js App Router
+- Type‑safe development using TypeScript
+- Utility‑first styling with Tailwind CSS
+- Animated scrolling and element transitions using GSAP, Motion, and Lenis
+- Reusable UI component library for consistent design
+- SEO‑friendly meta tags and Open Graph image support
+
+## Technology Stack
+- **Language**: TypeScript
+- **Framework**: Next.js (React) – `next` version as defined in `package.json`
+- **Styling**: Tailwind CSS
+- **Animations**: GSAP, Motion, Lenis
+- **Package Manager**: PNPM (fallback to npm or Yarn)
+- **Build Tool**: Vite (via Next.js) and ESLint for linting
+
+## Installation & Setup
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+# Clone the repository
+git clone <repository-url>
+cd upsilon-panacea
+
+# Install dependencies (PNPM recommended)
+pnpm install   # or `npm install` / `yarn install`
+
+# Run the development server
+pnpm dev       # or `npm run dev`
+```
+Open `http://localhost:3000` in your browser to view the site.
+
+### Production Build
+```bash
+pnpm build && pnpm start   # or `npm run build && npm start`
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Usage Examples
+```bash
+# Start development server
+pnpm dev
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+# Build for production
+pnpm build
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+# Serve the built app
+pnpm start
+```
+You can edit any page under the `src/app` directory; the site hot‑reloads automatically.
 
-## Learn More
+## Project Structure
+```
+src/
+├─ app/                # Next.js App Router pages and layout files
+├─ components/         # Reusable UI components (header, footer, cards, etc.)
+├─ lib/                # Utility functions and animation helpers
+├─ styles/             # Global Tailwind CSS configuration
+├─ public/             # Static assets (images, favicons, etc.)
+└─ …
+```
+The `next.config.ts` file contains custom Next.js configuration, and `eslint.config.mjs` defines linting rules.
 
-To learn more about Next.js, take a look at the following resources:
+## Configuration
+- **Environment Variables**: Create a `.env.local` file at the project root for any secret keys (e.g., API endpoints). The project currently does not require mandatory env vars for local development.
+- **Tailwind**: Configuration lives in `tailwind.config.js`.
+- **ESLint**: Configured via `eslint.config.mjs`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Testing
+The repository does not include a test suite at this time. If tests are added in the future, typical commands will be:
+```bash
+pnpm test   # or `npm test`
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Contributing Guidelines
+Contributions are welcome! Please follow these steps:
+1. Fork the repository.
+2. Create a feature branch (`git checkout -b feature/your-feature`).
+3. Ensure code follows existing style (ESLint + Prettier).
+4. Submit a Pull Request describing your changes.
 
-## Deploy on Vercel
+See `CONTRIBUTING.md` for detailed guidelines if the file exists.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## License
+This project is licensed under the MIT License – see the [LICENSE](./LICENSE) file for details.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Contact / Support
+- Open an issue on the repository's **Issues** page for bugs or feature requests.
+- For general questions, reach out to the maintainers via the repository's discussion board or contact email listed in `package.json`.
+
