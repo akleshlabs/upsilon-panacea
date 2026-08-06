@@ -1,0 +1,1 @@
+export type CursorMode = 'hidden' | 'dot' | 'link' | 'label';

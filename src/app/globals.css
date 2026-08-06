@@ -1,77 +1,155 @@
 @import "tailwindcss";
 
+/*
+  Upsilon Panacea design tokens.
+  SKILL.md mandate: OKLCH Orange brand space only. Pure black + white editorial base.
+*/
 @theme {
-  --color-background: hsl(222 47% 5%);
-  --color-foreground: hsl(210 40% 98%);
+  --color-brand: oklch(0.72 0.19 45);
+  --color-brand-bright: oklch(0.78 0.17 55);
+  --color-brand-deep: oklch(0.62 0.21 38);
+  --tracking-micro: 0.15em;
+}
 
-  --color-primary: hsl(199 89% 48%);
-  --color-primary-foreground: hsl(222 47% 5%);
-
-  --color-accent: hsl(262 83% 58%);
-  --color-accent-foreground: hsl(210 40% 98%);
-
-  --color-border: hsl(210 40% 98% / 0.1);
-
-  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
-  --font-mono: 'JetBrains Mono', monospace;
+@theme inline {
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-grotesk), var(--font-geist), ui-sans-serif, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SFMono-Regular", monospace;
 }
 
 @layer base {
+  /* Horizontal overflow suppressed at both the root scroller and body.
+     scrollbar-gutter reserves the vertical bar's space so layout never
+     shifts when the scrollbar appears during scroll. */
   html {
     scroll-behavior: smooth;
+    overflow-x: clip;
+    scrollbar-gutter: stable;
   }
-  
-  * {
-    @apply border-border;
-  }
-  
+
   body {
-    @apply bg-background text-foreground antialiased;
-    font-family: var(--font-sans);
-    overflow-x: hidden; 
+    @apply bg-black font-sans text-white antialiased;
+    overflow-x: clip;
+    overflow-y: visible;
   }
 
-  .perspective-container {
+  ::selection {
+    background-color: var(--color-brand);
+    color: #000000;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+}
+
+@utility label-micro {
+  @apply font-mono text-[11px] uppercase;
+  letter-spacing: var(--tracking-micro);
+}
+
+@layer components {
+  /*
+    FIX: perspective is intentionally REMOVED from the full-page wrapper.
+    Applying perspective to the entire scroll container distorts placement
+    and lets 3D-projected overflow leak past the viewport.
+    Faux-3D depth is applied per module via GSAP transformPerspective
+    and the opt-in .stage-3d local stage below.
+  */
+  .perspective-wrapper {
+    position: relative;
+  }
+
+  .stage-3d {
     perspective: 1200px;
-    perspective-origin: center;
-  }
-
-  .preserve-3d {
+    perspective-origin: 50% 50%;
     transform-style: preserve-3d;
   }
-}
 
-@layer utilities {
-  .glass {
-    background: hsl(222 47% 11% / 0.6);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid var(--color-border);
+  .layer-bg,
+  .layer-main,
+  .layer-fg {
+    position: absolute;
+    will-change: transform, opacity;
   }
 
-  .text-gradient {
-    background: linear-gradient(to right, var(--color-primary), var(--color-accent));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+  .splash {
+    animation: splash-exit 0.7s cubic-bezier(0.4, 0, 0.2, 1) 2.4s forwards;
+  }
+
+  .splash-bar {
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+    animation: splash-load 1.8s cubic-bezier(0.65, 0, 0.35, 1) 0.3s forwards;
   }
 }
 
-/* ─── Lenis Smooth Scroll Overrides ─── */
-/* These classes are automatically added by Lenis to the <html> and <body> tags */
-html.lenis, 
+/* Lenis recommended overrides */
+html.lenis,
 html.lenis body {
-  height: auto; /* Allows Lenis to calculate virtual scroll height */
+  height: auto;
 }
 
 .lenis.lenis-smooth {
-  scroll-behavior: auto !important; /* Disables native CSS smooth scroll to let Lenis handle it */
+  scroll-behavior: auto !important;
 }
 
 .lenis.lenis-smooth [data-lenis-prevent] {
-  overscroll-behavior: contain; /* Prevents scroll chaining on nested scrollable elements */
+  overscroll-behavior: contain;
 }
 
 .lenis.lenis-stopped {
-  overflow: hidden; /* Used when we want to temporarily disable scrolling (e.g., during a modal) */
+  overflow: hidden;
+}
+
+/*
+  Custom inertia pointer: hide the native cursor only when the client
+  cursor module is active (desktop fine pointer, no reduced motion).
+  Text inputs keep the native caret for accessibility.
+*/
+@media (pointer: fine) {
+  .custom-cursor-on,
+  .custom-cursor-on * {
+    cursor: none !important;
+  }
+
+  .custom-cursor-on input:where(:not([type='checkbox']):not([type='radio'])),
+  .custom-cursor-on textarea,
+  .custom-cursor-on select {
+    cursor: auto !important;
+  }
+}
+
+@keyframes splash-exit {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@keyframes splash-load {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .splash,
+  .splash-bar {
+    animation: none;
+  }
+
+  .splash {
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  .splash-bar {
+    transform: scaleX(1);
+  }
 }
