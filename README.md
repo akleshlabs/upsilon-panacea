@@ -1,105 +1,115 @@
 # Upsilon Panacea
 
-## Table of Contents
-- [Project Overview](#project-overview)
-- [Key Features](#key-features)
-- [Technology Stack](#technology-stack)
-- [Installation & Setup](#installation--setup)
-- [Usage Examples](#usage-examples)
-- [Project Structure](#project-structure)
-- [Configuration](#configuration)
-- [Testing](#testing)
-- [Contributing Guidelines](#contributing-guidelines)
-- [License](#license)
-- [Contact / Support](#contact--support)
+**The Interface of Choice and Remedy.**
 
-## Project Overview
-Upsilon Panacea is a marketing‑style website built with **Next.js**, **React**, **TypeScript**, and **Tailwind CSS**. It showcases services, sectors, and financial solutions using rich animations (GSAP, Motion, Lenis) and a reusable component library.
+Upsilon Panacea is an animated, single-page digital infrastructure showcase for Nepal. It presents a connected suite of products and professional services spanning finance, agriculture, telecom, mobility, and API development.
 
-## Key Features
-- Server‑side rendered React pages with Next.js App Router
-- Type‑safe development using TypeScript
-- Utility‑first styling with Tailwind CSS
-- Animated scrolling and element transitions using GSAP, Motion, and Lenis
-- Reusable UI component library for consistent design
-- SEO‑friendly meta tags and Open Graph image support
+Built as a modern Next.js application, the site pairs a content-led narrative with interactive solution mapping, smooth scrolling, and motion designed to respect users' reduced-motion preferences.
 
-## Technology Stack
-- **Language**: TypeScript
-- **Framework**: Next.js (React) – `next` version as defined in `package.json`
-- **Styling**: Tailwind CSS
-- **Animations**: GSAP, Motion, Lenis
-- **Package Manager**: PNPM (fallback to npm or Yarn)
-- **Build Tool**: Vite (via Next.js) and ESLint for linting
+## Highlights
 
-## Installation & Setup
+- Product ecosystems for financial services, agriculture and lifestyle, telecom and mobility, and APIs
+- Interactive **Solution Atlas** that maps systemic challenges to technical responses
+- Case-study storytelling and professional-services overview
+- Project-intake page that prepares a structured email to the Upsilon Panacea team
+- Responsive UI with keyboard-friendly controls, skip navigation, and reduced-motion fallbacks
+- Session-aware splash experience, smooth scrolling, scroll-triggered animation, and magnetic calls to action
+
+## Technology
+
+| Area | Tools |
+| --- | --- |
+| Framework | Next.js 16 with React 19 and the App Router |
+| Language | TypeScript |
+| Styling | Tailwind CSS 4 |
+| Animation | GSAP, Motion, Lenis, and SplitType |
+| Icons | Lucide React |
+| Package manager | pnpm |
+| Code quality | ESLint with Next.js core-web-vitals and TypeScript rules |
+
+## Getting started
+
+### Prerequisites
+
+- Node.js 20.9 or later
+- pnpm 9 or later
+
+### Install and run
+
 ```bash
-# Clone the repository
 git clone <repository-url>
 cd upsilon-panacea
-
-# Install dependencies (PNPM recommended)
-pnpm install   # or `npm install` / `yarn install`
-
-# Run the development server
-pnpm dev       # or `npm run dev`
-```
-Open `http://localhost:3000` in your browser to view the site.
-
-### Production Build
-```bash
-pnpm build && pnpm start   # or `npm run build && npm start`
-```
-
-## Usage Examples
-```bash
-# Start development server
+pnpm install
 pnpm dev
+```
 
-# Build for production
+Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+The application has no required environment variables for local development.
+
+## Available commands
+
+| Command | Description |
+| --- | --- |
+| `pnpm dev` | Starts the local development server. |
+| `pnpm build` | Creates an optimized production build. |
+| `pnpm start` | Serves the production build. Run `pnpm build` first. |
+| `pnpm lint` | Runs ESLint across the project. |
+
+## Project structure
+
+```text
+src/
+├── app/
+│   ├── (landing)/          # Landing page, contact route, and route layout
+│   └── globals.css         # Global design tokens and base styles
+├── components/             # Shared presentational components
+├── features/               # Page sections and domain-specific UI
+│   ├── atlas/              # Interactive solution map
+│   ├── contact/            # Project-intake form and mailto workflow
+│   ├── ecosystems/         # Product ecosystem presentation
+│   ├── hero/               # Hero experience and entry animation
+│   └── ...
+├── hooks/                  # Reusable browser and interaction hooks
+├── lib/
+│   ├── data/               # Product, expertise, case-study, and contact data
+│   └── utils/              # Shared utilities and icon mapping
+├── providers/              # Theme and smooth-scroll providers
+└── types/                  # Shared TypeScript types
+
+public/                     # Static assets, including the Open Graph image
+```
+
+## Content and customization
+
+Most site copy and product information lives in `src/lib/data/`:
+
+- `ecosystems.ts` — product ecosystems and product descriptions
+- `expertise.ts` — professional-service offerings
+- `caseStudies.ts` — field-evidence stories and metrics
+- `contact.ts` — project-intake contact destination
+
+Landing-page sections are assembled in `src/app/(landing)/page.tsx`. Add, remove, or reorder sections there when changing the narrative flow.
+
+## Accessibility and motion
+
+The app detects `prefers-reduced-motion` and avoids animated smooth scrolling and section transitions for visitors who request reduced motion. Interactive controls use semantic elements and include accessible labels where visual-only elements are present.
+
+## Production deployment
+
+Create a production build and run it locally with:
+
+```bash
 pnpm build
-
-# Serve the built app
 pnpm start
 ```
-You can edit any page under the `src/app` directory; the site hot‑reloads automatically.
 
-## Project Structure
-```
-src/
-├─ app/                # Next.js App Router pages and layout files
-├─ components/         # Reusable UI components (header, footer, cards, etc.)
-├─ lib/                # Utility functions and animation helpers
-├─ styles/             # Global Tailwind CSS configuration
-├─ public/             # Static assets (images, favicons, etc.)
-└─ …
-```
-The `next.config.ts` file contains custom Next.js configuration, and `eslint.config.mjs` defines linting rules.
-
-## Configuration
-- **Environment Variables**: Create a `.env.local` file at the project root for any secret keys (e.g., API endpoints). The project currently does not require mandatory env vars for local development.
-- **Tailwind**: Configuration lives in `tailwind.config.js`.
-- **ESLint**: Configured via `eslint.config.mjs`.
-
-## Testing
-The repository does not include a test suite at this time. If tests are added in the future, typical commands will be:
-```bash
-pnpm test   # or `npm test`
-```
-
-## Contributing Guidelines
-Contributions are welcome! Please follow these steps:
-1. Fork the repository.
-2. Create a feature branch (`git checkout -b feature/your-feature`).
-3. Ensure code follows existing style (ESLint + Prettier).
-4. Submit a Pull Request describing your changes.
-
-See `CONTRIBUTING.md` for detailed guidelines if the file exists.
+This is a standard Next.js application and can be deployed to any platform that supports Node.js and Next.js. Configure the hosting platform's build command as `pnpm build` and start command as `pnpm start` when required.
 
 ## License
-This project is licensed under the MIT License – see the [LICENSE](./LICENSE) file for details.
 
-## Contact / Support
-- Open an issue on the repository's **Issues** page for bugs or feature requests.
-- For general questions, reach out to the maintainers via the repository's discussion board or contact email listed in `package.json`.
+This repository is private. No license has been specified.
 
+## Contact
+
+For product and project enquiries, contact [hello@upsilonpanacea.com](mailto:hello@upsilonpanacea.com).
