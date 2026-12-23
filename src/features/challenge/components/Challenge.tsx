@@ -88,7 +88,24 @@ export function Challenge() {
   }, [prefersReduced]);
 
   return (
-    <Section id="challenge" tone="light" className="py-28 md:py-40">
+    /* isolate: makes the section the stacking-context root so the -z-10
+       gradient layer sits above the white background but below all content,
+       including the watermark. No other stacking behavior changes. */
+    <Section id="challenge" tone="light" className="isolate py-28 md:py-40">
+      {/* Static organic gradient: primary bottom-left glow, top-right echo,
+          and a wide ambient wash rising from below to add depth. Pinned to
+          the full section box so it covers the vertical padding too. */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10"
+        style={{
+          backgroundImage:
+            'radial-gradient(circle at 8% 94%, oklch(0.72 0.19 45 / 0.07), transparent 55%), ' +
+            'radial-gradient(circle at 94% 4%, oklch(0.72 0.19 45 / 0.04), transparent 50%), ' +
+            'radial-gradient(circle at 50% 130%, oklch(0.72 0.19 45 / 0.035), transparent 75%)',
+        }}
+      />
+
       <div ref={scopeRef} className="relative">
         <span
           aria-hidden="true"

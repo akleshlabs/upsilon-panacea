@@ -110,7 +110,7 @@ export function Stories() {
 
         {/* items-start lets the second card sit lower for the staggered
             editorial composition. Native snap rail below xl. */}
-        <div className="-mx-5 mt-14 flex snap-x snap-mandatory items-start gap-6 overflow-x-auto px-5 pb-8 md:-mx-8 md:gap-10 md:px-8">
+        <div className="-mx-5 mt-14 flex snap-x snap-mandatory items-start gap-6 lg:overflow-hidden overflow-x-auto px-5 pb-8 md:-mx-8 md:gap-10 md:px-8">
           {CASE_STUDIES.map((study, index) => (
             <article
               key={study.id}
